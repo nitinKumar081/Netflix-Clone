@@ -1,0 +1,38 @@
+.back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 40px;              /* circle width */
+  height: 40px;             /* circle height */
+  display: flex;            /* flexbox for centering */
+  align-items: center;      /* vertical center */
+  justify-content: center;  /* horizontal center */
+  background: white;        /* background color */
+  border-radius: 50%;       /* make it circle */
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: background 0.2s;
+}
+
+.back-button:hover {
+  background: #f0f0f0;
+}
+.player{
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    
+}
+.player iframe{
+    border-radius: 10px;
+
+}
+.player-info{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+
+}

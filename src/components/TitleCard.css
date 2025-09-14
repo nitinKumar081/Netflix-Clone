@@ -1,0 +1,50 @@
+.title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  padding-left: 6%;
+}
+
+.movie-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto; /* horizontal scroll */
+  padding-bottom: 10px;
+  padding-left: 6%;
+  cursor: grab;
+  scroll-behavior: smooth;
+}
+
+/* scrollbar hide */
+.movie-row::-webkit-scrollbar {
+  display: none;
+}
+.movie-row {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.movie-card {
+  min-width: 180px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  text-align: center;
+  width: 200px;
+  color: black;
+  border-radius: 10px;
+  overflow: hidden;
+
+}
+
+.movie-card img {
+  width: 100%;
+  height: 100%;
+  /* border-bottom: 1px solid #ccc; */
+  
+  
+}
+
+.movie-row.active {
+  cursor: grabbing;
+}

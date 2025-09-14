@@ -1,0 +1,94 @@
+.navbar {
+  width: 100%;
+  padding: 20px 6px;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  position: fixed;
+  color: #e5e5e5;
+  background-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.7) 10%,
+    transparent
+  );
+  z-index: 1;
+}
+
+.navbar-right {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  /* flex-direction: column; */
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  
+}
+.navbar-left img {
+  width: 90px;
+}
+.navbar-left ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+.navbar-left ul li {
+  cursor: pointer;
+}
+
+.logo {
+  width: 20px;
+  cursor: pointer;
+  /* max-width: 1400px; */
+}
+.profile {
+  width: 35px;
+  position: relative;
+}
+.navbar .drop_down {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  background: #191919;
+  padding: 18px 22px;
+  border-radius: 2px;
+  text-decoration: underline;
+  z-index: 1;
+  display: none;
+}
+
+
+
+
+.profile-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-container .drop_down {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  background: #191919;
+  padding: 18px 22px;
+  border-radius: 2px;
+  text-decoration: underline;
+  z-index: 1;
+  display: none;
+}
+
+.profile-container .drop_down p {
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ✅ Correct hover */
+.profile-container:hover .drop_down {
+  display: block;
+}
+
