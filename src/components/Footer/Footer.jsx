@@ -16,7 +16,7 @@ function Footer() {
         <a href="https://twitter.com" target="_blank" rel="noreferrer">
           <FaTwitter />
         </a>
-        <a href="https://youtube.com" target="_blank" rel="noreferrer">
+        <a href="https://www.youtube.com/@debugdreams-nitin" target="_blank" rel="noreferrer">
           <FaYoutube />
         </a>
       </div>

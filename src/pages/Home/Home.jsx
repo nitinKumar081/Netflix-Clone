@@ -16,7 +16,7 @@ const Home = () => {
         <img src={netflixbanner} alt="" className='banner_img' />
         <div className="hero_caption">
           <img src={hero_title} alt="" className='caption_img' />
-          <p>
+          <p className='hero-text'>
 
             Discovering his ties to a secret ancient order, a young
             man living in modern Istanbul embarks on a quest to save the

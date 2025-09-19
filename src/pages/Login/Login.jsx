@@ -1,24 +1,61 @@
 import React, { useState } from "react";
 import "./Login.css";
-import logo from "../../assests/netflix-logo.svg"; // सही path
+import logo from "../../assests/netflix-logo.svg";
+import { auth, login, signup } from '../../firebase';
 
 const Login = () => {
   const [sign, setsign] = useState("Sign In");
+  const [name, setname] = useState("");
+  const [password, setpassword] = useState("");
+  const [email, setemail] = useState("");
+
+  const user_auth = async (event) => {
+    event.preventDefault(); // ✅ correct spelling
+    try {
+      if (sign === "Sign In") {
+        await login(email, password);
+      } else {
+        await signup(name, email, password);
+      }
+    } catch (err) {
+      console.error("Auth Error:", err);
+      alert(err.message);
+    }
+  };
 
   return (
     <div className="login">
       <img src={logo} alt="Netflix Logo" className="netflix-logo" />
-      
+
       <div className="login-form">
         <h1>{sign}</h1>
-        
-        <form>
+
+        {/* ✅ use onSubmit instead of button onClick */}
+        <form onSubmit={user_auth}>
           {sign === "Sign Up" && (
-            <input type="text" placeholder="Your Name" />
+            <input
+              value={name}
+              onChange={(e) => setname(e.target.value)}
+              type="text"
+              placeholder="Your Name"
+              required
+            />
           )}
-          <input type="email" placeholder="Enter Your Email" />
-          <input type="password" placeholder="Enter Your Password" />
-          <button>{sign}</button>
+          <input
+            value={email}
+            onChange={(e) => setemail(e.target.value)}
+            type="email"
+            placeholder="Enter Your Email"
+            required
+          />
+          <input
+            value={password}
+            onChange={(e) => setpassword(e.target.value)}
+            type="password"
+            placeholder="Enter Your Password"
+            required
+          />
+          <button type="submit">{sign}</button>
 
           <div className="form-help">
             <div className="remember">
@@ -29,25 +66,18 @@ const Login = () => {
           </div>
         </form>
 
-        {/* 👇 Corrected formSwitch */}
         <div className="form-switch">
           {sign === "Sign In" ? (
             <p>
               New to Netflix?{" "}
-              <span
-                className="signup"
-                onClick={() => setsign("Sign Up")}
-              >
+              <span className="signup" onClick={() => setsign("Sign Up")}>
                 Sign Up Now
               </span>
             </p>
           ) : (
             <p>
               Already have an Account?{" "}
-              <span
-                className="signin"
-                onClick={() => setsign("Sign In")}
-              >
+              <span className="signin" onClick={() => setsign("Sign In")}>
                 Sign In Now
               </span>
             </p>

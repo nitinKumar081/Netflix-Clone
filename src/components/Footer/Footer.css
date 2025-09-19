@@ -54,3 +54,44 @@
   color: #757575;
   text-align: center;
 }
+
+/* ---------- Responsive Styles ---------- */
+@media (max-width: 1024px) {
+  .footer-links {
+    grid-template-columns: repeat(2, auto); /* 4 → 2 columns */
+    gap: 20px 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-links {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    text-align: center;
+  }
+  .footer-links li {
+    font-size: 13px;
+  }
+  .social-icons a {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-links {
+    grid-template-columns: 1fr; /* Single column */
+    gap: 15px;
+    text-align: center;
+  }
+  .footer {
+    padding: 20px 10px;
+  }
+  .social-icons {
+    gap: 15px;
+  }
+  .social-icons a {
+    font-size: 22px;
+  }
+  .copyright-text {
+    font-size: 12px;
+  }
+}
